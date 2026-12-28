@@ -358,6 +358,8 @@ footer p a:not(.b),.go a.li,.end a{display:inline-flex;align-items:center;min-he
 @media (max-width:640px){#cards{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}#cards li:first-child{grid-column:auto}#cards .nm{margin-bottom:14px;padding-right:18px}#cards .f{padding-bottom:0}}
 @media print{#cards{grid-template-columns:1fr 1fr!important}#cards li{break-inside:avoid}#cards button{display:none}#cards .f{grid-area:auto!important;visibility:visible!important}#cards .fix{margin-top:0}}
 #cards .con em{font-style:normal}
+#cards .half{display:flex;flex-direction:column;flex:1;background:#fff;cursor:pointer}#cards .half:hover button{color:#a8430a}
+#cards.on li{background:#f9d9bd}#cards .fix{position:relative;z-index:1}
 </style>
 <noscript><style>#cards .f{grid-area:auto!important;visibility:visible!important}#menu,#ceemo,#both,#board em,.tap{display:none!important}#board .bk{display:flex!important}#board .bk .nm,#board .bk .pv{display:none!important}#board .fr .pv{display:grid!important}#board button{cursor:default}@media (max-width:760px){nav .w{flex-wrap:wrap}#links{display:flex!important;flex-wrap:wrap;position:static;order:9;width:100%;border:0;padding:0 0 6px}nav li a{padding:10px 8px;font-size:16px}}</style></noscript>
 </head>
@@ -652,10 +654,10 @@ var DOGS,CREW;(function(){
 })();
 (function(){
   var B=document.getElementById('cards');B.classList.add('on');
-  [].forEach.call(B.children,function(c){var low=c.querySelector('.low'),n=c.querySelector('strong').textContent,b=document.createElement('button'),busy=false;b.type='button';
+  [].forEach.call(B.children,function(c){var low=c.querySelector('.low'),n=c.querySelector('strong').textContent,b=document.createElement('button'),half=document.createElement('div'),busy=false;b.type='button';half.className='half';
     function say(){var t=c.classList.contains('t');b.textContent=t?'Problem':'Details';b.setAttribute('aria-label',b.textContent+': '+n)}
-    say();low.setAttribute('aria-live','polite');c.appendChild(b);
-    b.onclick=function(){if(busy)return;busy=true;var a=function(x,y,e){return low.animate([{transform:'perspective(700px) rotateX('+x+'deg)'},{transform:'perspective(700px) rotateX('+y+'deg)'}],{duration:190,easing:e})};
+    say();low.setAttribute('aria-live','polite');c.appendChild(half);half.appendChild(low);half.appendChild(b);
+    half.onclick=function(){if(busy)return;busy=true;var a=function(x,y,e){return half.animate([{transform:'perspective(900px) rotateY('+x+'deg)'},{transform:'perspective(900px) rotateY('+y+'deg)'}],{duration:210,easing:e})};
       a(0,90,'ease-in').onfinish=function(){c.classList.toggle('t');say();a(-90,0,'ease-out').onfinish=function(){busy=false}}}});
 })();
 (function(){
